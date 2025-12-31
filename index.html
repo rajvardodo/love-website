@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+body{height:100vh;overflow:hidden;}
+.page{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;position:relative;}
+#questionPage{background:url("photo.jpg") center/cover no-repeat;color:white;}
+#questionPage::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.55);}
+#questionPage h1{position:relative;z-index:1;font-size:1.6rem;margin-bottom:30px;max-width:900px;animation:pulse 2s infinite;}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+.buttons{position:relative;z-index:1;display:flex;gap:20px;flex-wrap:wrap;}
+button{padding:12px 35px;font-size:1.1rem;border:none;border-radius:30px;cursor:pointer;transition:.3s;}
+.yes{background:#ff4b5c;color:white;}
+.no{background:white;color:#ff4b5c;position:absolute;}
+button:hover{transform:scale(1.1);}
+#letterPage{display:none;background:url("photo.jpg") center/cover no-repeat;position:relative;color:white;}
+#letterPage::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);}
+.letter{z-index:1;max-width:700px;background:rgba(255,255,255,.15);padding:25px;border-radius:20px;backdrop-filter:blur(8px);font-size:1.1rem;line-height:1.7;box-shadow:0 0 25px rgba(255,105,180,.8);animation:glow 3s infinite alternate;text-align:left;white-space:pre-line;}
+@keyframes glow{from{box-shadow:0 0 20px rgba(255,105,180,.5);}to{box-shadow:0 0 40px rgba(255,105,180,1);}}
+.cursor{display:inline-block;animation:blink 1s infinite;}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.heart{position:absolute;bottom:-20px;font-size:22px;animation:floatUp 6s linear infinite;}
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-110vh) scale(1.5);opacity:0;}}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="dooron-dooron.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page" id="questionPage">
+  <h1>
+  Looking back at 2025, my favorite memories all have one thing in common: you.
+  I don't want to imagine a single day of 2026 without your smile.
+  Will you be my “person” for another year of adventures, laughs, and everything in between? ❤️
+  </h1>
+  <div class="buttons">
+    <button class="yes" onclick="showLetter()">Yes ❤️</button>
+    <button class="no" id="noBtn">No 😜</button>
+  </div>
+</div>
+
+<div class="page" id="letterPage">
+  <div class="letter">
+    <span id="typedText"></span><span class="cursor">|</span>
+  </div>
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  const x=Math.random()*60-30;
+  const y=Math.random()*60-30;
+  noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+function createFirstPageHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  },500);
+}
+createFirstPageHearts();
+
+const message=`To my dearest sweetheart,
+I was just sitting here thinking about us and how incredible this journey has been. Looking back, it’s amazing to realize that you have been my 2018, 2019, 2020, 2021, 2022, 2023, 2024, and now my 2025. You’ve been my favorite person through every high, every low, and every single "in-between" moment since 2018. It doesn't matter how much time passes or how the world changes; you are the one constant that makes everything better. You aren't just a part of my life—you are the best part of every year I’ve lived for nearly a decade.
+
+As we look toward 2026 and all the years waiting for us beyond that, I want you to know that my heart belongs to you more than ever. You are so incredibly special to me, my baby. You’re my safe place, my best friend, and my greatest adventure all wrapped into one.
+
+I love you more than words could ever truly explain, and I’m so lucky that I get to keep choosing you, year after year. ❤️`;
+
+let i=0;
+function typeText(){
+  if(i<message.length){
+    document.getElementById("typedText").innerHTML+=message.charAt(i);
+    i++;
+    setTimeout(typeText,40);
+  }
+}
+function showLetter(){
+  document.getElementById("questionPage").style.display="none";
+  document.getElementById("letterPage").style.display="flex";
+  document.getElementById("bgMusic").play();
+  typeText();
+  createLetterHearts();
+}
+function createLetterHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
